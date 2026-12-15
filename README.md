@@ -22,16 +22,24 @@
 | --- | --- |
 | Antes de começar | O responsável marca os goleiros e os jogadores de linha. O sorteio monta dois times com quatro na linha e um no gol. |
 | Bola rolando | No **Modo Quadra**, quem está com o celular toca no time e depois no autor do gol. Também pode corrigir um lance, fazer uma substituição ou registrar quem chegou atrasado. |
-| Entre partidas | O aplicativo mostra as trocas da linha e dos goleiros. Depois de conferir as escalações, o operador inicia o próximo jogo. |
+| Entre partidas | A tela mostra quem sai, quem entra e a ordem das duas filas. O operador confere a escalação e inicia a partida. |
 | Fim da pelada | O presidente ou o vice confere os resultados e encerra o dia com senha. A súmula pode ser compartilhada em PDF ou como imagem. |
 
-[Ver exemplos de revezamento, substituições e correções](docs/guia-da-pelada.md)
+### E se faltar gente para completar o time?
+
+Se o primeiro da fila estiver sozinho, ele entra com três sorteados do próximo time da fila. O quarto jogador desse time tem a primeira vaga na próxima troca. Os goleiros seguem a própria ordem.
+
+[Ver cinco partidas com 17 jogadores de linha](docs/guia-da-pelada.md#exemplo-com-17-jogadores-de-linha) · [Conferir o rodízio dos quatro goleiros](docs/guia-da-pelada.md#como-os-goleiros-revezam)
 
 ## Ao longo da temporada
 
 - **Estatísticas** — gols, jogos disputados, aproveitamento e desempenho dos goleiros, com histórico por temporada.
 - **Premiação** — Melhor Goleiro, Melhor Jogador e Artilheiro, com resultados restritos à administração até a divulgação.
 - **Mensalidades** — acompanhamento dos meses em aberto, do último mês pago e dos recebimentos.
+
+## Privacidade e desenvolvimento
+
+A próxima etapa é testar a navegação com dados fictícios e aprovar as telas antes de implementar as regras e o armazenamento definitivo. O projeto prevê controles de privacidade alinhados à LGPD, com acesso restrito às áreas administrativas e revisão da súmula antes do compartilhamento. Esses controles ainda precisam ser implementados e testados.
 
 ## Tecnologias previstas
 
