@@ -1,0 +1,115 @@
+/* Refinamentos mobile first sobre a identidade Ginásio de bairro. */
+html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.area-principal,.conteudo,.titulo-pagina>div,.aviso>div,.cabecalho-secao>* { min-width: 0; }
+h1,h2,h3,p,strong,small,.botao,.selo,.texto-linha { overflow-wrap: anywhere; }
+.botao { max-width: 100%; white-space: normal; }
+.campo input,.campo select,.campo textarea { max-width: 100%; scroll-margin-block: 100px; }
+.campo input[type=date],.campo input[type=month] { min-inline-size: 0; }
+.cabecalho-secao,.barra-final,.linha-resumo,.painel-cenarios,.linha-conta { flex-wrap: wrap; }
+.linha-resumo { gap: 12px; }
+.cabecalho-secao .botao,.barra-final .botao { flex-shrink: 1; }
+.aviso>div { flex: 1; }
+.abas { flex-wrap: wrap; white-space: normal; overflow: visible; }
+.abas>button { flex: 1 1 130px; justify-content: center; white-space: normal; }
+.abas-financeiro { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+.abas-financeiro>button { min-width: 0; padding: 12px 8px; line-height: 1.15; text-align: center; min-height: 60px; }
+.linha-lance { display: grid; grid-template-columns: 46px 36px minmax(0,1fr); align-items: start; gap: 10px; padding: 16px 0; }
+.linha-lance .tempo-lance { font-variant-numeric: tabular-nums; padding-top: 8px; }
+.linha-lance .dados-lance { min-width: 0; }
+.linha-lance .dados-lance strong { line-height: 1.4; }
+.linha-lance small { line-height: 1.55; }
+.linha-lance .editar-lance { grid-column: 3; display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 13px; font-weight: 600; padding: 4px 0; }
+.linha-lance .editar-lance svg { color: var(--tinta); }
+.autores-gol button>strong { min-width: 0; flex: 1; text-align: left; }
+.times-substituicao { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
+.times-substituicao button { display: flex; align-items: center; gap: 10px; background: var(--papel); border: 2px solid var(--tinta); min-height: 76px; padding: 10px; text-align: left; }
+.times-substituicao button>span:last-child { min-width: 0; font-family: var(--fonte-display); font-size: 26px; font-weight: 700; line-height: 1.15; }
+.times-substituicao small { display: block; font-family: 'DM Sans',sans-serif; font-size: 12px; margin-top: 6px; color: inherit; }
+.times-substituicao button[aria-pressed=true] { background: var(--ouro); box-shadow: inset 0 0 0 2px var(--tinta); }
+.listas-substituicao { display: grid; gap: 24px; }
+.listas-substituicao h3 { margin-top: 0; }
+.atleta-troca { display: grid; grid-template-columns: 34px minmax(0,1fr); align-items: center; gap: 8px 12px; width: 100%; min-height: 72px; margin-bottom: 10px; border: 2px solid var(--tinta); background: var(--papel); padding: 12px; text-align: left; }
+.atleta-troca strong,.atleta-troca small { display: block; line-height: 1.5; }
+.atleta-troca strong { font-size: 16px; }
+.atleta-troca small { margin-top: 4px; font-size: 13px; }
+.atleta-troca .marca-selecao { grid-column: 2; font-size: 12px; font-weight: 600; }
+.atleta-troca[aria-pressed=true] { background: var(--ouro); box-shadow: inset 0 0 0 1px var(--tinta); }
+.resumo-substituicao { border-block: 2px solid var(--tinta); padding: 16px 0; margin-top: 20px; }
+.resumo-substituicao h3 { margin: 0 0 12px; }
+.time-resumo { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.time-resumo h3 { margin: 0; }
+.resumo-substituicao p { display: grid; grid-template-columns: 54px minmax(0,1fr); gap: 12px; margin-bottom: 12px; }
+.resumo-substituicao p>span { text-transform: uppercase; font-weight: 600; }
+.totais-caixa { display: grid; gap: 16px; margin: 20px 0 28px; font-variant-numeric: tabular-nums; }
+.totais-caixa>div { border-bottom: 1px solid var(--tinta); padding-bottom: 16px; }
+.totais-caixa span { display: block; font-size: 14px; }
+.totais-caixa strong { display: block; font-family: var(--fonte-display); font-size: 42px; line-height: 1.2; margin-top: 8px; }
+.movimentacao { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--tinta); }
+.movimentacao>div>strong,.movimentacao small { display: block; }
+.movimentacao>div>strong { margin-block: 8px; }
+.movimentacao small { font-size: 13px; }
+.movimentacao>strong { font-variant-numeric: tabular-nums; }
+.acoes-movimentacao { display: flex; gap: 12px; flex-wrap: wrap; }
+.resumo-gasto { margin: 16px 0; }
+.resumo-gasto dt { color: var(--texto); font-size: 13px; }
+.resumo-gasto dd { margin: 4px 0 16px; overflow-wrap: anywhere; font-weight: 600; }
+.periodo-financeiro>.aviso { grid-column: 1/-1; }
+.dialogo { max-height: calc(var(--altura-visivel, 100dvh) - 24px - env(safe-area-inset-bottom)); }
+.dialogo:has(.substituicao) { width: min(880px,calc(100vw - 24px)); }
+.dialogo-topo h2 { flex: 1; min-width: 0; }
+.dialogo-topo .botao-icone { flex: 0 0 48px; }
+.dialogo-conteudo { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+.dialogo .acoes-form { gap: 12px; }
+.dialogo .acoes-form>.botao { flex: 1 1 160px; min-height: 52px; }
+.grupo-fila>div,.goleiro-equipe>div,.jogador-equipe>strong { min-width: 0; }
+.jogador-equipe>strong { flex: 1; }
+.grupo-fila { flex-wrap: wrap; }
+.lado-time>span { overflow-wrap: anywhere; max-width: 100%; }
+
+@media (min-width: 768px) {
+  .abas-financeiro { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .listas-substituicao { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .totais-caixa { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+  .movimentacao { grid-template-columns: minmax(0,1fr) auto; align-items: start; }
+  .acoes-movimentacao { grid-column: 1/-1; }
+  .linha-lance { grid-template-columns: 52px 40px minmax(0,1fr) auto; align-items: center; }
+  .linha-lance .editar-lance { grid-column: 4; }
+}
+@media (max-width: 767px) {
+  .app { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+  .area-principal { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .modo-quadra .area-principal { padding-bottom: env(safe-area-inset-bottom); }
+  .rodape { padding-bottom: 24px; }
+  .titulo-pagina { flex-wrap: wrap; }
+  .titulo-pagina>.botao { flex-shrink: 1; }
+  .metricas-mes strong { white-space: normal; }
+  .dois-campos { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .grade-acoes>.botao { flex-basis: 180px; }
+  .resumo-financeiro { grid-template-columns: minmax(0,1fr); }
+  .resumo-financeiro>div+div { border-left: 0; padding-left: 0; padding-top: 16px; border-top: 1px solid var(--tinta); }
+  .linha-atleta { flex-wrap: wrap; }
+  .dados-atleta { min-width: 0; flex-basis: calc(100% - 54px); }
+  .acoes-atleta { margin-left: 0; width: 100%; justify-content: flex-start; padding-left: 0; }
+  .segmentado { flex-wrap: wrap; overflow: visible; width: 100%; }
+  .segmentado button { flex: 1 1 auto; white-space: normal; min-height: 48px; }
+  .filtros>.busca { min-width: 0; flex-basis: 100%; }
+  .painel-time header { flex-wrap: wrap; }
+  .painel-time header>.camisa { width: 76px; }
+  .painel-time header .selo { margin-left: auto; }
+  .dialogo { top: calc(var(--topo-visivel, 0px) + 12px); bottom: auto; margin-block: 0; }
+  .dialogo-conteudo { padding-inline: 16px; }
+  .toast { bottom: calc(90px + env(safe-area-inset-bottom)); left: 12px; right: 12px; }
+  .modo-quadra~.toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .botoes-gol button { display: flex; align-items: center; justify-content: center; line-height: 1.05; }
+  .botoes-gol button>span { overflow-wrap: normal; }
+  .conteudo-quadra .titulo-pagina { flex-wrap: wrap; }
+}
+@media (max-width: 359px) {
+  .placar-times { grid-template-columns: minmax(0,1fr) minmax(100px,1.2fr) minmax(0,1fr); }
+  .placar .lado-time strong,.placar.expandido .lado-time strong { font-size: 24px; overflow-wrap: normal; }
+  .placar .placar-numeros .relogio { font-size: 34px; }
+  .botoes-gol button { font-size: 29px; }
+  .metricas-mes { gap: 6px; }
+  .metricas-mes>div+div { padding-left: 8px; }
+  .times-substituicao button { flex-direction: column; align-items: flex-start; }
+}

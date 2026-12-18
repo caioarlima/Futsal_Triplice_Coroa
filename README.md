@@ -14,7 +14,7 @@
 
 **O Azul ganhou por 2 a 1. Por que saiu?** Era a segunda partida seguida do time e havia gente esperando. O limite de duas partidas tem prioridade sobre a vitória. A tela de troca mostra o motivo e os nomes de quem entra e de quem sai.
 
-*As telas usam dados fictícios. Este repositório reúne a apresentação e a documentação do projeto. Ainda não há uma versão instalável.*
+*As telas usam dados fictícios. Este repositório reúne a apresentação, a documentação pública e o código da prévia local do projeto. Ainda não há uma versão instalável.*
 
 ## Como funciona uma pelada
 
@@ -53,3 +53,42 @@ A FTC foi pensada como um aplicativo web instalável (PWA). O principal desafio 
 | Dados e acesso | PostgreSQL e Supabase Auth | Manter o histórico, consolidar estatísticas e autenticar os administradores |
 
 A operação offline ainda precisa ser validada em celulares reais. Um dos testes previstos é registrar um gol sem sinal, fechar o aplicativo e recuperar o lance ao reabrir. Mesmo que o celular envie o registro duas vezes, o placar deve mudar uma só vez.
+
+## Executar a interface local
+
+A prévia navegável usa React, TypeScript e Vite, com a identidade Ginásio de bairro. Os nomes, resultados e valores são fictícios; recarregar a página descarta as alterações.
+
+Com Node.js 24 e npm, na pasta do projeto:
+
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run dev
+```
+
+Abra http://127.0.0.1:5173/. Para avaliar a versão compilada:
+
+```powershell
+npm.cmd run build
+npm.cmd run preview
+```
+
+Abra http://127.0.0.1:4173/. Encerre o servidor com Ctrl+C. Em outros sistemas, use `npm` no lugar de `npm.cmd`.
+
+### O que experimentar
+
+- Substituições: escolha Azul ou Amarelo, a função, quem sai e um reserva pronto. Confira SAI/ENTRA e confirme ou cancele. A formação, a fila e os autores de gols acompanham a troca.
+- Financeiro: quatro abas, incluindo Gastos. Cadastre, consulte, filtre por datas, edite e cancele mediante confirmação. Caixa e Relatório Financeiro compartilham os valores da sessão e calculam em centavos.
+- A simulação de acesso libera a área administrativa somente para revisão visual. Mensalidades pendentes e isentas ficam fora da receita; dados financeiros não aparecem na quadra nem na súmula.
+
+### Verificações
+
+```powershell
+npm.cmd run typecheck
+npm.cmd run build
+npm.cmd test
+```
+
+O Playwright usa o Chrome instalado. As verificações e limitações estão em [Interface](docs/INTERFACE.md). Para gerar as capturas locais: `node scripts/capturar-revisao.mjs` com a prévia aberta.
+
+A interface continua em avaliação. Ainda não há autenticação real, banco, persistência, sincronização ou cronômetro definitivo. Nenhum deploy é feito por estes comandos. O desenvolvimento dos próximos blocos aguarda aprovação expressa.
+

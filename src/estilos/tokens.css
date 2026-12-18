@@ -1,0 +1,26 @@
+/* Direção solicitada por Caio: Ginásio de bairro. Status: A validar. */
+:root {
+  --papel: #f7f1e3;
+  --papel-folha: #fffbf2;
+  --tinta: #092653;
+  --quadra: #061b35;
+  --azul: #1247a5;
+  --ouro: #e9bf59;
+  --texto: #465164;
+  --verde: #176146;
+  --vermelho: #a72835;
+  --marinho: var(--tinta);
+  --branco: var(--papel-folha);
+  --fundo: var(--papel);
+  --borda: var(--tinta);
+  --fonte-display: 'Barlow Condensed', sans-serif;
+  --fonte-corpo: 'DM Sans', sans-serif;
+  --fonte-etiqueta: Consolas, 'Liberation Mono', monospace;
+  --borda-dura: 2px solid var(--tinta);
+  --raio: 4px;
+  --sombra-impressao: 5px 5px 0 var(--tinta);
+  --alvo-minimo: 48px;
+  --placar-desktop: 168px;
+  --placar-celular: 104px;
+  --foco: #1247a5;
+}
