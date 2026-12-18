@@ -3,15 +3,27 @@ html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .area-principal,.conteudo,.titulo-pagina>div,.aviso>div,.cabecalho-secao>* { min-width: 0; }
 h1,h2,h3,p,strong,small,.botao,.selo,.texto-linha { overflow-wrap: anywhere; }
 .botao { max-width: 100%; white-space: normal; }
+button { min-width: 48px; min-height: 48px; }
+/* O espaço dos grupos inclui os 4px da sombra e o contorno de foco. */
+.acoes-form,.grade-acoes,.acoes-atleta,.acoes-movimentacao,.barra-final { gap: 12px; padding-inline-end: 4px; padding-block-end: 4px; }
+.acoes-lances { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; padding: 0 4px 4px 0; }
+.segmentado { padding: 8px; gap: 8px; }
+.funcoes-substituicao { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+.funcoes-substituicao legend { font: 12px/1.5 var(--fonte-etiqueta); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.funcoes-substituicao>div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.funcoes-substituicao label { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px; border: 2px solid var(--tinta); cursor: pointer; }
+.funcoes-substituicao label:has(:checked) { background: var(--cor-time); color: var(--texto-time); }
+.funcoes-substituicao label:focus-within { outline: 3px solid var(--foco); outline-offset: 4px; }
+.funcoes-substituicao input { width: 18px; height: 18px; margin: 0; accent-color: var(--tinta); flex: 0 0 18px; }
 .campo input,.campo select,.campo textarea { max-width: 100%; scroll-margin-block: 100px; }
 .campo input[type=date],.campo input[type=month] { min-inline-size: 0; }
 .cabecalho-secao,.barra-final,.linha-resumo,.painel-cenarios,.linha-conta { flex-wrap: wrap; }
 .linha-resumo { gap: 12px; }
 .cabecalho-secao .botao,.barra-final .botao { flex-shrink: 1; }
 .aviso>div { flex: 1; }
-.abas { flex-wrap: wrap; white-space: normal; overflow: visible; }
+.abas { flex-wrap: wrap; white-space: normal; overflow: visible; gap: 8px; padding-bottom: 8px; }
 .abas>button { flex: 1 1 130px; justify-content: center; white-space: normal; }
-.abas-financeiro { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+.abas-financeiro { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
 .abas-financeiro>button { min-width: 0; padding: 12px 8px; line-height: 1.15; text-align: center; min-height: 60px; }
 .linha-lance { display: grid; grid-template-columns: 46px 36px minmax(0,1fr); align-items: start; gap: 10px; padding: 16px 0; }
 .linha-lance .tempo-lance { font-variant-numeric: tabular-nums; padding-top: 8px; }

@@ -52,7 +52,7 @@ test('cancelar troca não altera formação; equipe e função limpam seleção 
   await d.getByRole('button', { name: /Time Amarelo/ }).click();
   await expect(d.getByRole('button', { name: 'Confirmar substituição', exact: true })).toBeDisabled();
   await expect(d.getByRole('button', { name: 'Sai Lucas', exact: true })).toHaveCount(0);
-  await d.getByLabel('Função da substituição').selectOption('Goleiro');
+  await d.getByRole('radio', { name: 'Goleiro', exact: true }).check();
   await expect(d.locator('[aria-label="Atletas em quadra"] .atleta-troca')).toHaveCount(1);
   await expect(d.locator('[aria-label="Reservas disponíveis"] .atleta-troca')).toHaveCount(1);
   await d.getByRole('button', { name: 'Sai Igor', exact: true }).click();
@@ -62,9 +62,9 @@ test('cancelar troca não altera formação; equipe e função limpam seleção 
   await expect(d).toContainText('Goleiro que sofreu: Henrique');
   await d.getByRole('button', { name: 'Pedro', exact: true }).click();
   await expect(page.locator('.linha-lance').first()).toContainText('Henrique');
-  await abrirTroca(); await d.getByLabel('Função da substituição').selectOption('Goleiro');
+  await abrirTroca(); await d.getByRole('radio', { name: 'Goleiro', exact: true }).check();
   await expect(d).toContainText('Igor');
-  await d.getByLabel('Função da substituição').selectOption('Linha');
+  await d.getByRole('radio', { name: 'Linha', exact: true }).check();
   await expect(d.locator('[aria-label="Reservas disponíveis"] .atleta-troca')).toHaveCount(4);
 });
 
@@ -77,7 +77,7 @@ test('ausentes indisponíveis e quem se prepara não entram; sem reservas inform
   await expect(d).toContainText('Nenhum substituto disponível');
   await expect(d.locator('[aria-label="Reservas disponíveis"] .atleta-troca')).toHaveCount(0);
   await expect(d.getByRole('button', { name: 'Confirmar substituição', exact: true })).toBeDisabled();
-  await d.getByLabel('Função da substituição').selectOption('Goleiro');
+  await d.getByRole('radio', { name: 'Goleiro', exact: true }).check();
   await expect(d.getByRole('button', { name: 'Entra Henrique', exact: true })).toBeVisible();
 });
 

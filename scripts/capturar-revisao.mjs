@@ -6,7 +6,7 @@ await mkdir(pasta, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const capturas = [];
 async function capturar(page, nome, width) {
-  if (await page.getByRole('button', { name: 'Fechar aviso', exact: true }).isVisible()) await page.getByRole('button', { name: 'Fechar aviso', exact: true }).click();
+  if (!await page.getByRole('dialog').isVisible() && await page.getByRole('button', { name: 'Fechar aviso', exact: true }).isVisible()) await page.getByRole('button', { name: 'Fechar aviso', exact: true }).click();
   await page.evaluate(() => scrollTo(0, 0));
   await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(img => img.decode().catch(() => {}))); });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -28,7 +28,14 @@ async function capturarFim(page, nome, width) {
 }
 for (const width of [320, 360, 390, 430, 1440]) {
   const page = await browser.newPage({ viewport: { width, height: width < 768 ? 900 : 1100 } });
+  for (const destino of ['inicio','pelada','presencas','equipes','sumula','conferencia','mais','rankings','atletas','perfil','historico','premiacao','galeria','configuracoes','nova','identidade']) {
+    await page.goto(`http://127.0.0.1:4173/#${destino}`);
+    const acesso = page.getByRole('button', { name: /^Simular acesso a / });
+    if (await acesso.isVisible()) await acesso.click();
+    await capturar(page, `botoes-${destino}`, width);
+  }
   await page.goto('http://127.0.0.1:4173/#financeiro');
+  await capturar(page, 'botoes-acesso', width);
   await page.getByRole('button', { name: /^Simular acesso a / }).click();
   await capturar(page, 'financeiro', width);
   await capturarFim(page, 'financeiro', width);
@@ -68,6 +75,32 @@ for (const width of [320, 360, 390, 430, 1440]) {
   await dialogo.getByRole('button', { name: 'Confirmar substituição' }).click();
   await page.goto('http://127.0.0.1:4173/#equipes');
   await capturar(page, 'equipes-apos-troca', width);
+  await page.goto('http://127.0.0.1:4173/#quadra');
+  await page.getByRole('button', { name: 'Substituir', exact: true }).click();
+  await dialogo.getByRole('radio', { name: 'Goleiro', exact: true }).check();
+  await capturar(page, 'goleiro-azul', width);
+  await dialogo.getByRole('button', { name: /Time Amarelo/ }).click();
+  await capturar(page, 'goleiro-amarelo', width);
+  await dialogo.getByRole('button', { name: 'Sai Igor', exact: true }).click();
+  await dialogo.getByRole('button', { name: 'Entra Henrique', exact: true }).click();
+  await dialogo.getByRole('button', { name: 'Confirmar substituição' }).scrollIntoViewIfNeeded();
+  await capturar(page, 'goleiro-resumo-amarelo', width);
+  await dialogo.getByRole('button', { name: /Time Azul/ }).click();
+  await dialogo.getByRole('button', { name: 'Sai João', exact: true }).click();
+  await dialogo.getByRole('button', { name: 'Entra Henrique', exact: true }).click();
+  await dialogo.getByRole('button', { name: 'Confirmar substituição' }).scrollIntoViewIfNeeded();
+  await capturar(page, 'goleiro-resumo-azul', width);
+  await dialogo.getByRole('button', { name: 'Confirmar substituição' }).click();
+  await capturar(page, 'quadra-apos-goleiro', width);
+  await page.goto('http://127.0.0.1:4173/#equipes');
+  await capturar(page, 'equipes-apos-goleiro', width);
+  await page.goto('http://127.0.0.1:4173/#presencas');
+  await page.locator('.linha-atleta').filter({ hasText: 'João' }).getByRole('button', { name: 'Retirar da disponibilidade', exact: true }).click();
+  await page.getByRole('button', { name: 'Fechar aviso', exact: true }).click();
+  await page.goto('http://127.0.0.1:4173/#quadra');
+  await page.getByRole('button', { name: 'Substituir', exact: true }).click();
+  await dialogo.getByRole('radio', { name: 'Goleiro', exact: true }).check();
+  await capturar(page, 'goleiro-sem-reserva', width);
   await page.close();
 }
 await browser.close();
