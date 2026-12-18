@@ -10,6 +10,12 @@ Demonstração com dados fictícios, revisada em 18/12/2026. A interface aguarda
 - Gastos com data, descrição, categoria, valor e forma de pagamento. Cadastro, edição e cancelamento têm conferência. Gastos cancelados permanecem no histórico e saem do saldo.
 - Caixa e prévia do Relatório Financeiro usam as mesmas movimentações e filtro de datas, com valores inteiros em centavos. R$ 120,00 de entradas menos R$ 35,00 de gastos resultam em R$ 85,00. Pendências e isenções não são receita.
 
+## Correções pontuais antes da aprovação
+
+- O placar reserva largura para os nomes inteiros e redistribui as colunas. Camisas, números e relógio se ajustam nos celulares, mantendo os nomes em 28–30 px e sem colisão entre colunas. A mesma verificação cobre Início, Pelada e Modo Quadra em 320, 360, 390, 430 e 1440 px.
+- A seleção na substituição usa a identidade do próprio time: Azul com fundo azul e texto claro; Amarelo com fundo amarelo e texto escuro. Borda e selo “Selecionado” complementam a cor. A seleção dos atletas segue o time e mantém contraste, inclusive nos textos menores.
+- A sobreposição nas imagens antigas de Financeiro/Gastos foi reproduzida como artefato da captura de página inteira: a barra fixa aparecia na altura do viewport original, sobre o meio da imagem longa. O espaçamento inferior existente foi preservado. Os testes verificam as quatro abas financeiras, conteúdo e rodapé no fim da rolagem, e acesso ao botão “Cadastrar gasto” sem interceptação da barra, nas cinco larguras e em alturas de 900 e 420 px.
+
 ## Verificação automatizada
 
 Em Windows, Node.js 24.14.1 e Chrome via Playwright:
@@ -18,7 +24,7 @@ Em Windows, Node.js 24.14.1 e Chrome via Playwright:
 |---|---|
 | `npm.cmd run typecheck` | Passou |
 | `npm.cmd run build` | Passou |
-| `npm.cmd test` | 51 testes passaram, incluindo os 33 anteriores |
+| `npm.cmd test` | 66 testes passaram: os 51 existentes e 15 regressões das correções pontuais |
 | Lint | Não existe configuração ou script de lint no projeto; `npm.cmd run lint --if-present` não executa um linter |
 | Responsividade | 320, 360, 390, 430, 768 e 1440 px; todos os destinos, abas e estados testados |
 | Casos de troca | Cancelar, confirmar, repetição, mudar time/função, titular recuperado, fila e próxima formação, ausência de reservas |
@@ -30,7 +36,9 @@ As primeiras regressões falharam antes das correções. A revisão independente
 
 ## Capturas locais
 
-Com a prévia em http://127.0.0.1:4173/, executar `node scripts/capturar-revisao.mjs`. O script gera capturas nas quatro larguras mobile e no desktop, além da galeria em `docs/capturas/revisao-18/indice.html`. Capturas e registros internos ficam fora do repositório público.
+Com a prévia em http://127.0.0.1:4173/, executar `node scripts/capturar-revisao.mjs`. O script gera 75 capturas nas quatro larguras mobile e no desktop, além da galeria em `docs/capturas/revisao-18/indice.html`. Inclui placar/lances, substituição com cada time selecionado e gastos. Capturas e registros internos ficam fora do repositório público.
+
+Nas capturas de página inteira, um estilo temporário posiciona a navegação no fim da composição para evitar o artefato da barra fixa. As imagens `financeiro-fim-viewport-*.png` e `gastos-fim-viewport-*.png` mostram o viewport real após rolar até o fim, sem esse estilo. As quatro larguras mobile foram conferidas visualmente; os nomes estão inteiros, a seleção diferencia os times e as ações de gastos ficam livres acima da barra.
 
 ## Limites
 

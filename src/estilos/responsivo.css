@@ -25,7 +25,12 @@ h1,h2,h3,p,strong,small,.botao,.selo,.texto-linha { overflow-wrap: anywhere; }
 .times-substituicao button { display: flex; align-items: center; gap: 10px; background: var(--papel); border: 2px solid var(--tinta); min-height: 76px; padding: 10px; text-align: left; }
 .times-substituicao button>span:last-child { min-width: 0; font-family: var(--fonte-display); font-size: 26px; font-weight: 700; line-height: 1.15; }
 .times-substituicao small { display: block; font-family: 'DM Sans',sans-serif; font-size: 12px; margin-top: 6px; color: inherit; }
-.times-substituicao button[aria-pressed=true] { background: var(--ouro); box-shadow: inset 0 0 0 2px var(--tinta); }
+.time-azul { --cor-time: var(--azul); --texto-time: var(--papel-folha); }
+.time-amarelo { --cor-time: var(--ouro); --texto-time: var(--tinta); }
+.times-substituicao button { border-color: var(--cor-time); }
+.times-substituicao button[aria-pressed=true] { background: var(--cor-time); color: var(--texto-time); box-shadow: inset 0 0 0 2px var(--tinta); }
+.times-substituicao button[aria-pressed=true] small { display: table; border: 1px solid currentColor; padding: 2px 4px; font-weight: 700; white-space: nowrap; }
+.times-substituicao button,.atleta-troca { transition: none; }
 .listas-substituicao { display: grid; gap: 24px; }
 .listas-substituicao h3 { margin-top: 0; }
 .atleta-troca { display: grid; grid-template-columns: 34px minmax(0,1fr); align-items: center; gap: 8px 12px; width: 100%; min-height: 72px; margin-bottom: 10px; border: 2px solid var(--tinta); background: var(--papel); padding: 12px; text-align: left; }
@@ -33,7 +38,8 @@ h1,h2,h3,p,strong,small,.botao,.selo,.texto-linha { overflow-wrap: anywhere; }
 .atleta-troca strong { font-size: 16px; }
 .atleta-troca small { margin-top: 4px; font-size: 13px; }
 .atleta-troca .marca-selecao { grid-column: 2; font-size: 12px; font-weight: 600; }
-.atleta-troca[aria-pressed=true] { background: var(--ouro); box-shadow: inset 0 0 0 1px var(--tinta); }
+.atleta-troca[aria-pressed=true] { background: var(--cor-time); color: var(--texto-time); box-shadow: inset 0 0 0 1px var(--tinta); }
+.atleta-troca[aria-pressed=true] small { color: inherit; }
 .resumo-substituicao { border-block: 2px solid var(--tinta); padding: 16px 0; margin-top: 20px; }
 .resumo-substituicao h3 { margin: 0 0 12px; }
 .time-resumo { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
@@ -65,6 +71,7 @@ h1,h2,h3,p,strong,small,.botao,.selo,.texto-linha { overflow-wrap: anywhere; }
 .jogador-equipe>strong { flex: 1; }
 .grupo-fila { flex-wrap: wrap; }
 .lado-time>span { overflow-wrap: anywhere; max-width: 100%; }
+.placar .lado-time strong { white-space: nowrap; overflow-wrap: normal; }
 
 @media (min-width: 768px) {
   .abas-financeiro { grid-template-columns: repeat(4,minmax(0,1fr)); }
@@ -103,13 +110,17 @@ h1,h2,h3,p,strong,small,.botao,.selo,.texto-linha { overflow-wrap: anywhere; }
   .botoes-gol button { display: flex; align-items: center; justify-content: center; line-height: 1.05; }
   .botoes-gol button>span { overflow-wrap: normal; }
   .conteudo-quadra .titulo-pagina { flex-wrap: wrap; }
+  .times-substituicao button { flex-direction: column; align-items: flex-start; }
+  /* O nome inteiro define o mínimo lateral; números e camisas cedem espaço. */
+  .placar-times { grid-template-columns: minmax(min-content,1fr) minmax(84px,1.25fr) minmax(max-content,1fr); }
+  .placar .placar-numeros>div,.placar.expandido .placar-numeros>div { font-size: clamp(72px,25vw,104px); gap: 5px; }
+  .placar .placar-numeros .relogio { font-size: clamp(28px,9vw,40px); letter-spacing: .02em; }
+  .placar .lado-time>.camisa,.placar.expandido .lado-time>.camisa { width: clamp(64px,20vw,88px); max-width: 100%; }
 }
 @media (max-width: 359px) {
-  .placar-times { grid-template-columns: minmax(0,1fr) minmax(100px,1.2fr) minmax(0,1fr); }
-  .placar .lado-time strong,.placar.expandido .lado-time strong { font-size: 24px; overflow-wrap: normal; }
-  .placar .placar-numeros .relogio { font-size: 34px; }
+  .placar .lado-time strong { font-size: 28px; }
+  .placar .placar-numeros>div,.placar.expandido .placar-numeros>div { font-size: 76px; }
   .botoes-gol button { font-size: 29px; }
   .metricas-mes { gap: 6px; }
   .metricas-mes>div+div { padding-left: 8px; }
-  .times-substituicao button { flex-direction: column; align-items: flex-start; }
 }

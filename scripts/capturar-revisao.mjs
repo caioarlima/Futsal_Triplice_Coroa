@@ -13,14 +13,25 @@ async function capturar(page, nome, width) {
   await page.evaluate(() => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const arquivo = `${nome}-${width}.png`;
-  await page.screenshot({ path: `${pasta}/${arquivo}`, fullPage: true, animations: 'disabled' });
+  // Na composição longa, a barra fixa iria para o meio da imagem, na altura
+  // do viewport original. Posicioná-la no fim é apenas um ajuste de captura.
+  // As capturas *-fim-viewport abaixo verificam o layout real, sem este estilo.
+  await page.screenshot({ path: `${pasta}/${arquivo}`, fullPage: true, animations: 'disabled', style: '.app { position: relative; } .navegacao-mobile { position: absolute; }' });
   capturas.push({ arquivo, nome, width });
+}
+async function capturarFim(page, nome, width) {
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const arquivo = `${nome}-fim-viewport-${width}.png`;
+  await page.screenshot({ path: `${pasta}/${arquivo}`, animations: 'disabled' });
+  capturas.push({ arquivo, nome: `${nome} · fim da rolagem, layout real`, width });
 }
 for (const width of [320, 360, 390, 430, 1440]) {
   const page = await browser.newPage({ viewport: { width, height: width < 768 ? 900 : 1100 } });
   await page.goto('http://127.0.0.1:4173/#financeiro');
   await page.getByRole('button', { name: /^Simular acesso a / }).click();
   await capturar(page, 'financeiro', width);
+  await capturarFim(page, 'financeiro', width);
   await page.getByRole('button', { name: 'Tarifas e vínculos', exact: true }).click();
   await capturar(page, 'tarifas', width);
   await page.getByRole('button', { name: 'Gastos', exact: true }).click();
@@ -32,6 +43,7 @@ for (const width of [320, 360, 390, 430, 1440]) {
   await capturar(page, 'confirmacao-gasto', width);
   await page.getByRole('button', { name: 'Confirmar cadastro' }).click();
   await capturar(page, 'gastos', width);
+  await capturarFim(page, 'gastos', width);
   await page.getByRole('button', { name: 'Caixa', exact: true }).click();
   await capturar(page, 'caixa', width);
   await page.locator('.totais-caixa').screenshot({ path: `${pasta}/totais-caixa-${width}.png`, animations: 'disabled' });
@@ -46,6 +58,9 @@ for (const width of [320, 360, 390, 430, 1440]) {
   await page.getByRole('button', { name: 'Substituir', exact: true }).click();
   const dialogo = page.getByRole('dialog');
   await capturar(page, 'substituicao', width);
+  await dialogo.getByRole('button', { name: /Time Amarelo/ }).click();
+  await capturar(page, 'substituicao-amarelo', width);
+  await dialogo.getByRole('button', { name: /Time Azul/ }).click();
   await dialogo.getByRole('button', { name: 'Sai Lucas', exact: true }).click();
   await dialogo.getByRole('button', { name: 'Entra Bruno', exact: true }).click();
   await dialogo.getByRole('button', { name: 'Confirmar substituição' }).scrollIntoViewIfNeeded();
