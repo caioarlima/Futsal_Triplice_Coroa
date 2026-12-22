@@ -1,0 +1,39 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+playwright-report
+test-results
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Configuração local e arquivos de trabalho do FTC
+.env
+.env.*
+!.env.example
+.impeccable/
+ftc-base/
+FTC_Plano_2027.md
+FTC_Regras_2027.md
+*.zip
+AGENTS.md
+capturas/
+referencias/FTC_Visual_Clube.png
