@@ -77,3 +77,18 @@ Abra o endereço indicado pelo Vite. Em **Cenários de teste**, escolha **13 atl
 ---
 
 <p align="center"><strong>Caio Aguilar</strong> &nbsp; · &nbsp; Goleiro do FTC e desenvolvedor do projeto</p>
+
+### Conexão com o Supabase (2.1)
+
+Use Node.js 22.12 ou superior. Na pasta do projeto, rode `npm ci`.
+Se faltar o arquivo `.env.local`, copie `.env.example` para `.env.local`.
+Em **Conectar** no painel do Supabase, copie a URL do projeto para
+`VITE_SUPABASE_URL` e a chave publicável para `VITE_SUPABASE_PUBLISHABLE_KEY`.
+Tudo que começa com `VITE_` pode chegar ao navegador. Use somente a chave
+`sb_publishable_`. Mantenha a senha do banco e as chaves de servidor fora do app.
+
+1. Execute `npm run test:supabase` para verificar a configuração e consultar o serviço de autenticação sem login ou gravação.
+2. Execute `npm run dev` e abra o endereço indicado pelo Vite. Reinicie o Vite se alterar o arquivo de configuração.
+
+A quadra ainda usa dados fictícios. Recarregar a página reinicia a prévia.
+A verificação de conexão não testa acesso às tabelas nem salvamento de dados.
